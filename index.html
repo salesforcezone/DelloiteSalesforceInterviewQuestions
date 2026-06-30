@@ -1,0 +1,1974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Salesforce Interview Questions – Complete Guide</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"/>
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f4f7fc;
+            color: #1e293b;
+            padding: 24px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: linear-gradient(135deg, #0a2e5c, #1a4f8a);
+            color: #fff;
+            padding: 32px 40px;
+            border-radius: 20px;
+            margin-bottom: 32px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 8px 30px rgba(10, 46, 92, 0.25);
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        .header h1 i {
+            margin-right: 14px;
+            color: #7eb8ff;
+        }
+        .header .badge {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 8px 20px;
+            border-radius: 100px;
+            font-size: 14px;
+            font-weight: 500;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .header .badge i {
+            margin-right: 8px;
+            color: #ffd966;
+        }
+
+        /* ===== CONTROLS ===== */
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 28px;
+            background: #fff;
+            padding: 18px 24px;
+            border-radius: 16px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+            align-items: center;
+        }
+
+        .search-wrapper {
+            flex: 1;
+            min-width: 220px;
+            position: relative;
+        }
+        .search-wrapper i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+        }
+        .search-wrapper input {
+            width: 100%;
+            padding: 10px 16px 10px 44px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: 0.2s;
+            background: #f8fafc;
+        }
+        .search-wrapper input:focus {
+            outline: none;
+            border-color: #1a4f8a;
+            box-shadow: 0 0 0 3px rgba(26, 79, 138, 0.15);
+            background: #fff;
+        }
+
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .filter-buttons button {
+            background: #f1f5f9;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #334155;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+        .filter-buttons button:hover {
+            background: #e2e8f0;
+        }
+        .filter-buttons button.active {
+            background: #1a4f8a;
+            color: #fff;
+        }
+        .filter-buttons button i {
+            font-size: 13px;
+        }
+
+        .stats {
+            font-size: 14px;
+            color: #64748b;
+            margin-left: auto;
+            white-space: nowrap;
+        }
+        .stats span {
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        /* ===== CATEGORY SECTIONS ===== */
+        .category {
+            margin-bottom: 40px;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #e2e8f0;
+        }
+        .category-header .num {
+            background: #1a4f8a;
+            color: #fff;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 15px;
+            flex-shrink: 0;
+        }
+        .category-header h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #0a2e5c;
+        }
+        .category-header .count-badge {
+            background: #e2e8f0;
+            padding: 2px 14px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #475569;
+        }
+
+        /* ===== QUESTION CARDS ===== */
+        .questions-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        .question-item {
+            background: #fff;
+            padding: 14px 20px;
+            border-radius: 12px;
+            border-left: 4px solid #d0d9e8;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+            transition: 0.2s;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            font-size: 15px;
+        }
+        .question-item:hover {
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+            border-left-color: #1a4f8a;
+            transform: translateX(2px);
+        }
+        .question-item .q-icon {
+            color: #94a3b8;
+            font-size: 14px;
+            margin-top: 2px;
+            flex-shrink: 0;
+            width: 20px;
+            text-align: center;
+        }
+        .question-item .q-text {
+            flex: 1;
+            color: #1e293b;
+        }
+        .question-item .q-text .highlight {
+            background: #fef08a;
+            padding: 0 2px;
+            border-radius: 3px;
+        }
+        .question-item .q-tag {
+            font-size: 11px;
+            font-weight: 600;
+            color: #64748b;
+            background: #f1f5f9;
+            padding: 2px 12px;
+            border-radius: 30px;
+            flex-shrink: 0;
+            margin-top: 1px;
+            letter-spacing: 0.3px;
+        }
+
+        /* ===== HIDDEN STATE (filter/search) ===== */
+        .question-item.hidden {
+            display: none;
+        }
+
+        /* ===== NO RESULTS ===== */
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            color: #94a3b8;
+        }
+        .no-results i {
+            font-size: 48px;
+            margin-bottom: 16px;
+            display: block;
+            color: #cbd5e1;
+        }
+        .no-results h3 {
+            font-size: 20px;
+            color: #475569;
+            margin-bottom: 6px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            body {
+                padding: 12px;
+            }
+            .header {
+                padding: 20px 24px;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+            .header h1 {
+                font-size: 22px;
+            }
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 16px 18px;
+            }
+            .stats {
+                margin-left: 0;
+                text-align: right;
+            }
+            .filter-buttons {
+                justify-content: center;
+            }
+            .category-header h2 {
+                font-size: 18px;
+            }
+            .question-item {
+                padding: 12px 16px;
+                font-size: 14px;
+                flex-wrap: wrap;
+            }
+            .question-item .q-tag {
+                font-size: 10px;
+                margin-left: auto;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .filter-buttons button {
+                font-size: 12px;
+                padding: 6px 12px;
+            }
+            .header h1 {
+                font-size: 18px;
+            }
+            .question-item .q-text {
+                font-size: 13px;
+            }
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #eef2f6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b9c7da;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Print friendly */
+        @media print {
+            .controls {
+                display: none;
+            }
+            .header .badge {
+                display: none;
+            }
+            .question-item {
+                break-inside: avoid;
+                border-left-color: #1a4f8a;
+            }
+            body {
+                background: #fff;
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- HEADER -->
+        <header class="header">
+            <h1><i class="fas fa-bolt"></i> Salesforce Interview Q&A</h1>
+            <div class="badge">
+                <i class="fas fa-list-check"></i> <span id="totalCount">0</span> questions
+            </div>
+        </header>
+
+        <!-- CONTROLS -->
+        <div class="controls">
+            <div class="search-wrapper">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search questions..." aria-label="Search questions">
+            </div>
+            <div class="filter-buttons" id="filterButtons">
+                <button class="active" data-filter="all"><i class="fas fa-th-list"></i> All</button>
+                <button data-filter="admin"><i class="fas fa-shield-alt"></i> Admin/Security</button>
+                <button data-filter="apex"><i class="fas fa-code"></i> Apex</button>
+                <button data-filter="lwc"><i class="fas fa-bolt"></i> LWC/JS</button>
+                <button data-filter="scenario"><i class="fas fa-brain"></i> Scenario</button>
+            </div>
+            <div class="stats">
+                Showing <span id="visibleCount">0</span> of <span id="totalCount2">0</span>
+            </div>
+        </div>
+
+        <!-- QUESTIONS CONTAINER -->
+        <div id="questionsContainer"></div>
+
+    </div>
+
+    <script>
+        // ============================================================
+        //  DATA — ALL QUESTIONS EXTRACTED FROM THE PROVIDED TEXT
+        //  Organized by Part, with a "category" and "tag" for filtering.
+        // ============================================================
+
+        const questionsData = [
+
+            // ==========================================================
+            // PART 1 – ADMIN / SECURITY / SHARING / FLOW
+            // ==========================================================
+            {
+                category: 'admin',
+                tag: 'Security',
+                text: 'If we have 1000 users and at profile level they all have CRUD access. Now if we want to give one user only Read access. How can we do that?'
+            }, {
+                category: 'admin',
+                tag: 'Security',
+                text: 'Brief on Security Models in Salesforce'
+            }, {
+                category: 'admin',
+                tag: 'Security',
+                text: '2 users both have same profile and role but one person is able to see 10 records but other is able to see 100 records of the same object. What is the cause of this?'
+            }, {
+                category: 'admin',
+                tag: 'Relationships',
+                text: 'Diff types of Relation in Salesforce'
+            }, {
+                category: 'admin',
+                tag: 'Relationships',
+                text: 'Diff btw lookup and master details'
+            }, {
+                category: 'admin',
+                tag: 'Security',
+                text: 'How security works in Salesforce.'
+            }, {
+                category: 'admin',
+                tag: 'Sharing',
+                text: 'I have access to Case object from my profile CRUD. My colleague also has same profile. There is one case where I want help from my colleague, how can I share my record with her?'
+            }, {
+                category: 'admin',
+                tag: 'Sharing',
+                text: 'How I can always share some particular type of case to my colleague.'
+            }, {
+                category: 'admin',
+                tag: 'Sharing',
+                text: 'I have very complex logic to share the record which is not possible with sharing rule – how can I do that?'
+            }, {
+                category: 'admin',
+                tag: 'Sharing',
+                text: 'Scenarios related to OWD and sharing rule.'
+            }, {
+                category: 'admin',
+                tag: 'Security',
+                text: 'We have 10 users all have same profile, same permission set and role. We want to hide field for some users.'
+            }, {
+                category: 'admin',
+                tag: 'Relationships',
+                text: 'If we have a junction object, one object is made private and another will be made public (OWD). How does the data exchange happen in this case?'
+            }, {
+                category: 'admin',
+                tag: 'Sharing',
+                text: 'What are public groups and why do we use them?'
+            }, {
+                category: 'admin',
+                tag: 'Security',
+                text: 'Why do we use permission sets?'
+            }, {
+                category: 'admin',
+                tag: 'Sharing',
+                text: 'Bypass the sharing of record using Apex. Considering OWD is private for the object and using Apex you need to make the records public.'
+            }, {
+                category: 'admin',
+                tag: 'Security',
+                text: 'What is OWD? What access can be provided? What\'s the default access for external and internal?'
+            }, {
+                category: 'admin',
+                tag: 'Sharing',
+                text: 'How can we give the same access by Apex? Write sample code (Apex sharing). Cross questions: if the row case is custom, what will happen?'
+            }, {
+                category: 'admin',
+                tag: 'Sharing',
+                text: 'What are Sharing Rules?'
+            }, {
+                category: 'admin',
+                tag: 'Security',
+                text: 'How does OWD work?'
+            }, {
+                category: 'admin',
+                tag: 'Security',
+                text: 'Explain about Role Hierarchy?'
+            }, {
+                category: 'admin',
+                tag: 'Security',
+                text: 'Difference between profile and permission set?'
+            }, {
+                category: 'admin',
+                tag: 'Customization',
+                text: 'Custom object vs setting vs custom metadata'
+            }, {
+                category: 'admin',
+                tag: 'Customization',
+                text: 'How many types can we create record page?'
+            }, {
+                category: 'admin',
+                tag: 'Translation',
+                text: 'Translation'
+            }, {
+                category: 'admin',
+                tag: 'Security',
+                text: 'Salesforce Shield'
+            }, {
+                category: 'admin',
+                tag: 'Security',
+                text: 'Restrict record level access while selecting a lookup field – like when we create record user must not see some records.'
+            }, {
+                category: 'admin',
+                tag: 'Flow',
+                text: 'How can we automate approval process?'
+            }, {
+                category: 'admin',
+                tag: 'Experience Cloud',
+                text: 'Experience Cloud use cases'
+            }, {
+                category: 'admin',
+                tag: 'Security',
+                text: 'Can every user have a role, or is it mandatory?'
+            }, {
+                category: 'admin',
+                tag: 'Security',
+                text: 'If you have a custom object called Invoice, and you want all users to view the invoice records but only specific profiles to edit them, how would you achieve this?'
+            }, {
+                category: 'admin',
+                tag: 'Security',
+                text: 'Describe the Security Model in Salesforce'
+            }, {
+                category: 'admin',
+                tag: 'Security',
+                text: '2 Users have same profile and permission set assignment. For now I want to remove edit access from just 1 user. Multiple approaches were asked and cross questioning.'
+            }, {
+                category: 'admin',
+                tag: 'Territory',
+                text: 'What is territory management?'
+            }, {
+                category: 'admin',
+                tag: 'Flow',
+                text: 'How to call Apex class in Lightning Flow and pass value to each other?'
+            }, {
+                category: 'admin',
+                tag: 'Flow',
+                text: 'How to call LWC inside flow and vice versa?'
+            }, {
+                category: 'admin',
+                tag: 'Flow',
+                text: 'The invoked method is the method that is called by the Apex Action in the Flow. The @InvocableMethod annotation allows the Flow to call the method. Use the \'label\' attribute to define the display name of the Apex Action. It can have only one parameter. You can have only one invocable method per class.'
+            }, {
+                category: 'admin',
+                tag: 'Flow',
+                text: 'When we get any email in Salesforce, we have to create a case and make the Status as In-Progress, Priority as Medium and Assign it to queue. How can we do that? (Record Triggered Flow or Apex Trigger – then write Apex Trigger for the same and explain the approach.)'
+            }, {
+                category: 'admin',
+                tag: 'Flow',
+                text: 'Types of flows'
+            }, {
+                category: 'admin',
+                tag: 'Flow',
+                text: 'Different actions performed on record triggered flows.'
+            }, {
+                category: 'admin',
+                tag: 'Flow',
+                text: 'Given Scenario to create one flow when we have to send two emails when state is not null and country is not null. If first not exist then second mail should go and vice versa.'
+            }, {
+                category: 'admin',
+                tag: 'Flow',
+                text: 'When to choose flows over trigger?'
+            }, {
+                category: 'admin',
+                tag: 'Flow',
+                text: 'When to choose trigger over flows?'
+            }, {
+                category: 'admin',
+                tag: 'Flow',
+                text: 'Once the record is updated, you need to invoke the batch – what will you choose: flow or trigger?'
+            }, {
+                category: 'admin',
+                tag: 'Flow',
+                text: 'A flow is triggering an email to user but the email is not being sent and throwing an error "send email not allowed". What could be the reason?'
+            }, {
+                category: 'admin',
+                tag: 'Flow',
+                text: 'How can we get the flow error emails to DevOps group ID email?'
+            }, {
+                category: 'admin',
+                tag: 'Flow',
+                text: 'Have you worked on Flows?'
+            }, {
+                category: 'admin',
+                tag: 'Flow',
+                text: 'Flows and types of flows'
+            }, {
+                category: 'admin',
+                tag: 'Flow',
+                text: 'What all flows have you worked on?'
+            }, {
+                category: 'admin',
+                tag: 'Flow',
+                text: 'Calling LWC from flow.'
+            }, {
+                category: 'admin',
+                tag: 'Flow',
+                text: 'What context does screen flow and record triggered flow run in?'
+            }, {
+                category: 'admin',
+                tag: 'Flow',
+                text: 'How will you create one process builder if there are 3 process builders for one object? (Answer: I will create a flow.)'
+            }, {
+                category: 'admin',
+                tag: 'Data',
+                text: 'Data Loader – asked a few questions on Data Loader.'
+            }, {
+                category: 'admin',
+                tag: 'Data',
+                text: 'Data Loader – while working with the data loader, what error have you faced and how did you resolve it?'
+            }, {
+                category: 'admin',
+                tag: 'Data',
+                text: 'Explain for what purposes have you used Data Loader?'
+            }, {
+                category: 'admin',
+                tag: 'Deployment',
+                text: 'Can we delete an apex class in prod? If not, how can we? (destructive package).'
+            }, {
+                category: 'admin',
+                tag: 'Deployment',
+                text: 'Deployment mechanism in your project?'
+            }, {
+                category: 'admin',
+                tag: 'Deployment',
+                text: 'Types of sandbox'
+            }, {
+                category: 'admin',
+                tag: 'Deployment',
+                text: 'How many releases does Salesforce declare per year?'
+            },
+
+            // ==========================================================
+            // PART 2 – APEX (Triggers, Batch, Queueable, Future, Test Classes, SOQL, Governor Limits)
+            // ==========================================================
+            // Triggers
+            {
+                category: 'apex',
+                tag: 'Trigger',
+                text: 'We have N number of existing Account records and one existing field on Account named "Saving". On related Contact records we have created a new field named "Balance" which stores "Saving ÷ No. Of Related Contacts". How can we populate the Balance field? (Batch approach – write code till execute method.)'
+            }, {
+                category: 'apex',
+                tag: 'Trigger',
+                text: 'How can we implement future method in trigger and what trigger event will we use?'
+            }, {
+                category: 'apex',
+                tag: 'Trigger',
+                text: 'In the same trigger which I had written, in which scenario will you get "Too many SOQL query"?'
+            }, {
+                category: 'apex',
+                tag: 'Trigger',
+                text: 'Different events in triggers'
+            }, {
+                category: 'apex',
+                tag: 'Trigger',
+                text: 'How do you choose whether you use before or after trigger?'
+            }, {
+                category: 'apex',
+                tag: 'Trigger',
+                text: 'Mixed DML error'
+            }, {
+                category: 'apex',
+                tag: 'Trigger',
+                text: 'Recursion – how to handle? Example.'
+            }, {
+                category: 'apex',
+                tag: 'Trigger',
+                text: 'We have Account object and related list X. For Account there can be multiple records of X and we have one field Amount on X. We need to roll up the Amount on Account. Write a trigger.'
+            }, {
+                category: 'apex',
+                tag: 'Trigger',
+                text: 'Write a trigger where we have to write code for Apex sharing to share record with user.'
+            }, {
+                category: 'apex',
+                tag: 'Trigger',
+                text: 'There is a trigger and we have written System.debug inside it and all events are there. How many times will it execute?'
+            }, {
+                category: 'apex',
+                tag: 'Trigger',
+                text: 'Trigger to update the user phone number as same as the contact phone number once the contact phone number gets updated. (2 classes, one annotated with @future.)'
+            }, {
+                category: 'apex',
+                tag: 'Trigger',
+                text: 'Trigger to update the Account field with number of related Opportunities.'
+            }, {
+                category: 'apex',
+                tag: 'Trigger',
+                text: 'Can we call future from triggers?'
+            }, {
+                category: 'apex',
+                tag: 'Trigger',
+                text: 'Trigger scenario 1: There are two fields on Account – OpenCount and ClosedCount. Write logic to capture the number of open and closed opportunities on Account.'
+            }, {
+                category: 'apex',
+                tag: 'Trigger',
+                text: 'Trigger scenario 2: When an Opportunity is updated to Closed, update the Account IsActive field to true. (Pseudo code.)'
+            }, {
+                category: 'apex',
+                tag: 'Trigger',
+                text: 'Trigger on Account – field called Number of Contacts. On update and insertion, create number of contacts. If number changed from 6 to 4 then only 4 contacts should remain.'
+            }, {
+                category: 'apex',
+                tag: 'Trigger',
+                text: 'Write a trigger: once a user is created, insert a Contact and add the user in a Public Group.'
+            }, {
+                category: 'apex',
+                tag: 'Trigger',
+                text: 'Before Update and After Update triggers in Apex?'
+            }, {
+                category: 'apex',
+                tag: 'Trigger',
+                text: 'Can we do DML inside a before update trigger, and is it required?'
+            }, {
+                category: 'apex',
+                tag: 'Trigger',
+                text: 'How would you create a REST method to handle a JSON payload to create an attachment for a case in Salesforce?'
+            }, {
+                category: 'apex',
+                tag: 'Trigger',
+                text: 'Can you explain how a sales rep can mark opportunities as closed automatically through a trigger when a specific checkbox is checked on an Account?'
+            }, {
+                category: 'apex',
+                tag: 'Trigger',
+                text: 'There are two objects: Sales Order and Sales Order Item, with a lookup relationship. Need to count Sales Order Item count in Sales Order Number type field. How can you achieve this? (Trigger approach.)'
+            }, {
+                category: 'apex',
+                tag: 'Trigger',
+                text: 'Call a method abc with all the parameters that can pass using the trigger only for Before Insert and After Update.'
+            }, {
+                category: 'apex',
+                tag: 'Trigger',
+                text: 'Call a method xyz with all the parameters that can pass using the trigger only for After Undelete and Before Update.'
+            }, {
+                category: 'apex',
+                tag: 'Trigger',
+                text: 'Trigger Coding: Write a trigger to show a user error when a duplicate Contact is being created based on First Name and Last Name.'
+            }, {
+                category: 'apex',
+                tag: 'Trigger',
+                text: 'Trigger to count cases associated with Contact – all scenarios, with and without aggregate query.'
+            }, {
+                category: 'apex',
+                tag: 'Trigger',
+                text: 'Trigger best practices.'
+            }, {
+                category: 'apex',
+                tag: 'Trigger',
+                text: 'Trigger for Rollup Summary – Insert / Update / Delete.'
+            }, {
+                category: 'apex',
+                tag: 'Trigger',
+                text: 'Trigger best practices (again).'
+            }, {
+                category: 'apex',
+                tag: 'Trigger',
+                text: 'Apart from static Boolean, any other way to control recursion?'
+            }, {
+                category: 'apex',
+                tag: 'Trigger',
+                text: 'Trigger to create a related Contact on User record creation.'
+            },
+
+            // Batch Apex
+            {
+                category: 'apex',
+                tag: 'Batch',
+                text: 'How does batch work? In which method what happens?'
+            }, {
+                category: 'apex',
+                tag: 'Batch',
+                text: 'Can I call batch from another batch?'
+            }, {
+                category: 'apex',
+                tag: 'Batch',
+                text: 'Write code till execute method.'
+            }, {
+                category: 'apex',
+                tag: 'Batch',
+                text: 'What are the two methods which we use specifically when we are writing test class for batch apex?'
+            }, {
+                category: 'apex',
+                tag: 'Batch',
+                text: 'Given scenario: write Batch on User and update the Account and Opportunity related to it. Write the code.'
+            }, {
+                category: 'apex',
+                tag: 'Batch',
+                text: 'If we have 2000 batches executing in 200 per batch, how many logs will there be?'
+            }, {
+                category: 'apex',
+                tag: 'Batch',
+                text: 'If I get 99 SOQL in 1st chunk, what happens in the next chunk?'
+            }, {
+                category: 'apex',
+                tag: 'Batch',
+                text: 'Once the record is updated, you need to invoke the batch – what will you choose: flow or trigger?'
+            }, {
+                category: 'apex',
+                tag: 'Batch',
+                text: 'Can we call batch from another batch?'
+            }, {
+                category: 'apex',
+                tag: 'Batch',
+                text: 'How many batches can run at a time?'
+            }, {
+                category: 'apex',
+                tag: 'Batch',
+                text: 'Where do you call the other batch jobs in which method?'
+            }, {
+                category: 'apex',
+                tag: 'Batch',
+                text: 'I have 400 records and my batch size is 100. How many times does Finish method execute?'
+            }, {
+                category: 'apex',
+                tag: 'Batch',
+                text: 'Write syntax of a batch class.'
+            }, {
+                category: 'apex',
+                tag: 'Batch',
+                text: 'If I worked on any Batch class, write the same one I have worked on!'
+            }, {
+                category: 'apex',
+                tag: 'Batch',
+                text: 'Suppose there are 25K records to be processed using batch with default size. How many times will each method execute?'
+            }, {
+                category: 'apex',
+                tag: 'Batch',
+                text: 'Can we call batch in batch?'
+            }, {
+                category: 'apex',
+                tag: 'Batch',
+                text: 'Batch Apex that I\'ve worked on, flows and LWC components that I\'ve recently created.'
+            }, {
+                category: 'apex',
+                tag: 'Batch',
+                text: 'What is batch.stateful?'
+            }, {
+                category: 'apex',
+                tag: 'Batch',
+                text: 'Can we call future from batch?'
+            }, {
+                category: 'apex',
+                tag: 'Batch',
+                text: 'How to make API calls from batch Apex?'
+            },
+
+            // Queueable / Future / Async
+            {
+                category: 'apex',
+                tag: 'Async',
+                text: 'Can we pass 1 as a parameter in a future method?'
+            }, {
+                category: 'apex',
+                tag: 'Async',
+                text: 'Why do we use Test.startTest and Test.stopTest?'
+            }, {
+                category: 'apex',
+                tag: 'Async',
+                text: 'How do we write test class for a future method?'
+            }, {
+                category: 'apex',
+                tag: 'Async',
+                text: 'Different sync and async processes in Salesforce.'
+            }, {
+                category: 'apex',
+                tag: 'Async',
+                text: 'When to use which async process?'
+            }, {
+                category: 'apex',
+                tag: 'Async',
+                text: 'What all async methods are there in Salesforce and why do we use them?'
+            }, {
+                category: 'apex',
+                tag: 'Async',
+                text: 'Can we call queueable from queueable?'
+            }, {
+                category: 'apex',
+                tag: 'Async',
+                text: 'Limitations of future methods.'
+            }, {
+                category: 'apex',
+                tag: 'Async',
+                text: 'Can we call future from future? What error do we get? Can we call future from batch? What error do we get?'
+            }, {
+                category: 'apex',
+                tag: 'Async',
+                text: 'Can we call queueable from batch? If so, why can we call queueable and not future method?'
+            }, {
+                category: 'apex',
+                tag: 'Async',
+                text: 'Apart from Batch async, what else do we have in Async?'
+            }, {
+                category: 'apex',
+                tag: 'Async',
+                text: 'Different asynchronous Apex methods, such as future and queueable.'
+            }, {
+                category: 'apex',
+                tag: 'Async',
+                text: 'Why is a future method better for callouts in certain scenarios?'
+            }, {
+                category: 'apex',
+                tag: 'Async',
+                text: 'How would you handle complex parameters in a future method?'
+            }, {
+                category: 'apex',
+                tag: 'Async',
+                text: 'Async Apex – Batch vs Queueable.'
+            }, {
+                category: 'apex',
+                tag: 'Async',
+                text: 'When to use queueable over batch?'
+            }, {
+                category: 'apex',
+                tag: 'Async',
+                text: 'Callouts from trigger – how to do?'
+            }, {
+                category: 'apex',
+                tag: 'Async',
+                text: 'How to pass wrapper to future methods?'
+            }, {
+                category: 'apex',
+                tag: 'Async',
+                text: 'What all ways can we schedule Apex class?'
+            },
+
+            // Test Classes
+            {
+                category: 'apex',
+                tag: 'Test',
+                text: 'Why do we use Test.startTest and Test.StopTest?'
+            }, {
+                category: 'apex',
+                tag: 'Test',
+                text: 'How do we write test class for a future method?'
+            }, {
+                category: 'apex',
+                tag: 'Test',
+                text: 'What are the two methods which we use specifically when we are writing test class for batch apex?'
+            }, {
+                category: 'apex',
+                tag: 'Test',
+                text: 'Test class best practices.'
+            }, {
+                category: 'apex',
+                tag: 'Test',
+                text: 'In sandbox the test has 90% coverage, but when deployed to a higher env the coverage is significantly reduced. What might be the reasons?'
+            }, {
+                category: 'apex',
+                tag: 'Test',
+                text: 'Test class best practices (again).'
+            }, {
+                category: 'apex',
+                tag: 'Test',
+                text: 'Can we write Test.start() and Test.stop() again in the same method?'
+            },
+
+            // SOQL / DML / Governor Limits
+            {
+                category: 'apex',
+                tag: 'SOQL',
+                text: 'How do we identify relationship in SOQL for both custom and standard objects?'
+            }, {
+                category: 'apex',
+                tag: 'SOQL',
+                text: 'Asked about Heap size issue and CPU time limit error. How will you solve that?'
+            }, {
+                category: 'apex',
+                tag: 'SOQL',
+                text: 'Too many SOQL query.'
+            }, {
+                category: 'apex',
+                tag: 'SOQL',
+                text: '101 error.'
+            }, {
+                category: 'apex',
+                tag: 'SOQL',
+                text: 'SOQL governor limit.'
+            }, {
+                category: 'apex',
+                tag: 'SOQL',
+                text: 'If I get 99 SOQL in 1st chunk, what happens in the next chunk?'
+            }, {
+                category: 'apex',
+                tag: 'Apex',
+                text: 'We have one child component which contains a method. Now I want to call that method inside our parent component.'
+            }, {
+                category: 'apex',
+                tag: 'Apex',
+                text: 'Create a method which takes List<Account> as parameter and returns Map<String, Integer>. Count the number of accounts based on their industry and put them in a Map where key is Industry and value is the count.'
+            }, {
+                category: 'apex',
+                tag: 'Apex',
+                text: 'Create a method which takes List<String> as parameter and returns Map<String, List<String>> where Key is the Account Name and List<String> is the list of contact names associated to that account.'
+            }, {
+                category: 'apex',
+                tag: 'Apex',
+                text: 'Given a list of account records, write an apex method that groups the Accounts by their industry field and returns the count of Accounts for each industry.'
+            }, {
+                category: 'apex',
+                tag: 'Apex',
+                text: 'What is a wrapper class? Write a sample code to show an Account with related Case, Contact and Opportunities.'
+            }, {
+                category: 'apex',
+                tag: 'Apex',
+                text: 'Can we create lookup fields in custom metadata?'
+            }, {
+                category: 'apex',
+                tag: 'Apex',
+                text: 'Difference between deserialize and deserializeUntyped.'
+            }, {
+                category: 'apex',
+                tag: 'Apex',
+                text: 'Deserialize vs deserializeUntyped – difference. What is better?'
+            }, {
+                category: 'apex',
+                tag: 'Apex',
+                text: 'How do you handle CPU timeout issue?'
+            }, {
+                category: 'apex',
+                tag: 'Apex',
+                text: 'What are the 4 exceptions you come across?'
+            },
+
+            // ==========================================================
+            // PART 3 – LWC / JavaScript / LMS / LDS / Lifecycle Hooks
+            // ==========================================================
+            {
+                category: 'lwc',
+                tag: 'LWC',
+                text: 'Write LWC code: On UI we have 4 fields and one update button. On click of that button the current record should be updated.'
+            }, {
+                category: 'lwc',
+                tag: 'LWC',
+                text: 'Difference between lightning-record-form and lightning-record-edit-form.'
+            }, {
+                category: 'lwc',
+                tag: 'LWC',
+                text: 'How do we get the recordId in an LWC component?'
+            }, {
+                category: 'lwc',
+                tag: 'LWC',
+                text: 'How to call LWC inside flow and vice versa?'
+            }, {
+                category: 'lwc',
+                tag: 'LWC',
+                text: 'We have one child component which contains a method. Now I want to call that method inside our parent component.'
+            }, {
+                category: 'lwc',
+                tag: 'LWC',
+                text: 'Tell me a scenario where you faced a challenge while working on LWC.'
+            }, {
+                category: 'lwc',
+                tag: 'LWC',
+                text: 'If I have to send some data from parent to child, how can we do that in LWC?'
+            }, {
+                category: 'lwc',
+                tag: 'LWC',
+                text: 'Child to parent communication in LWC.'
+            }, {
+                category: 'lwc',
+                tag: 'LWC',
+                text: 'LWC LifeCycle.'
+            }, {
+                category: 'lwc',
+                tag: 'LWC',
+                text: 'Child to parent in LWC – How do you create a Custom Event?'
+            }, {
+                category: 'lwc',
+                tag: 'LWC',
+                text: 'Explain about custom components in LWC and how you developed them.'
+            }, {
+                category: 'lwc',
+                tag: 'LWC',
+                text: 'How much do you rate yourself on LWC (Beginner / Intermediate / Advanced)?'
+            }, {
+                category: 'lwc',
+                tag: 'LWC',
+                text: 'Create a Lightning Web Component which has Lightning input called FullName and Lightning Combobox Countries. Get the countries from Salesforce using wire / imperative call.'
+            }, {
+                category: 'lwc',
+                tag: 'LWC',
+                text: 'Child to parent communication in LWC (again).'
+            }, {
+                category: 'lwc',
+                tag: 'LWC',
+                text: 'LWC pagination vs lazy loading.'
+            }, {
+                category: 'lwc',
+                tag: 'LWC',
+                text: 'If we have more than 2000 records, how to paginate?'
+            }, {
+                category: 'lwc',
+                tag: 'LWC',
+                text: 'What are LWC best practices?'
+            }, {
+                category: 'lwc',
+                tag: 'LWC',
+                text: 'What all complex implementations have you had in LWC? Brief about it.'
+            }, {
+                category: 'lwc',
+                tag: 'LWC',
+                text: 'LWC lifecycle hooks from parent to child – how it works.'
+            },
+
+            // Parent ↔ Child Communication
+            {
+                category: 'lwc',
+                tag: 'Communication',
+                text: 'If I have to send some data from parent to child, how can we do that in LWC?'
+            }, {
+                category: 'lwc',
+                tag: 'Communication',
+                text: 'Child to parent communication in LWC.'
+            }, {
+                category: 'lwc',
+                tag: 'Communication',
+                text: 'Child to parent in LWC – How do you create a Custom Event?'
+            }, {
+                category: 'lwc',
+                tag: 'Communication',
+                text: 'If you have a parent component X with child components Y and Z, how can child components communicate?'
+            },
+
+            // Lifecycle Hooks
+            {
+                category: 'lwc',
+                tag: 'Lifecycle',
+                text: 'LWC LifeCycle (again).'
+            }, {
+                category: 'lwc',
+                tag: 'Lifecycle',
+                text: 'Lifecycle hooks.'
+            }, {
+                category: 'lwc',
+                tag: 'Lifecycle',
+                text: 'Flow of connectedCallback, renderedCallback and disconnectedCallback.'
+            }, {
+                category: 'lwc',
+                tag: 'Lifecycle',
+                text: 'When does wire get executed – like before connectedCallback or what? How many times?'
+            }, {
+                category: 'lwc',
+                tag: 'Lifecycle',
+                text: 'LWC lifecycle hooks from parent to child – how it works (again).'
+            },
+
+            // Wire vs Imperative
+            {
+                category: 'lwc',
+                tag: 'Wire',
+                text: 'Imperative call.'
+            }, {
+                category: 'lwc',
+                tag: 'Wire',
+                text: 'Difference between imperative methods and wired methods.'
+            }, {
+                category: 'lwc',
+                tag: 'Wire',
+                text: 'Wire vs Imperative.'
+            }, {
+                category: 'lwc',
+                tag: 'Wire',
+                text: 'Create a Lightning Web Component which has Lightning input called FullName and Lightning Combobox Countries. Get the countries from Salesforce using wire / imperative call (again).'
+            }, {
+                category: 'lwc',
+                tag: 'Wire',
+                text: 'Wire method – why reactive and can we do DML in wire?'
+            },
+
+            // @api / @track
+            {
+                category: 'lwc',
+                tag: 'Decorators',
+                text: 'What is the difference between @api and @track annotations and when to use them?'
+            },
+
+            // Lightning Data Service (LDS)
+            {
+                category: 'lwc',
+                tag: 'LDS',
+                text: 'LDS – Without apex.'
+            }, {
+                category: 'lwc',
+                tag: 'LDS',
+                text: 'LDS (again).'
+            }, {
+                category: 'lwc',
+                tag: 'LDS',
+                text: 'What is LDS?'
+            }, {
+                category: 'lwc',
+                tag: 'LDS',
+                text: 'One scenario-based question on LDS – testing whether LDS implicitly does FLS and OLS validation or not.'
+            },
+
+            // Lightning Message Service (LMS)
+            {
+                category: 'lwc',
+                tag: 'LMS',
+                text: 'LMS.'
+            }, {
+                category: 'lwc',
+                tag: 'LMS',
+                text: 'LDS LMS.'
+            },
+
+            // JavaScript
+            {
+                category: 'lwc',
+                tag: 'JS',
+                text: 'In my component I need third-party JavaScript. How to do that?'
+            }, {
+                category: 'lwc',
+                tag: 'JS',
+                text: 'In my component I need third-party JavaScript. How to do that? – import { loadScript } from \'lightning/platformResourceLoader\';'
+            }, {
+                category: 'lwc',
+                tag: 'JS',
+                text: 'Promises in JS.'
+            }, {
+                category: 'lwc',
+                tag: 'JS',
+                text: 'What are callback functions in JS?'
+            }, {
+                category: 'lwc',
+                tag: 'JS',
+                text: 'What is Callback hell?'
+            }, {
+                category: 'lwc',
+                tag: 'JS',
+                text: 'How to overcome Callback hell?'
+            }, {
+                category: 'lwc',
+                tag: 'JS',
+                text: 'Async await vs promise – difference in code execution and how it works.'
+            }, {
+                category: 'lwc',
+                tag: 'JS',
+                text: 'Event.stopPropagation vs Event.preventDefault.'
+            }, {
+                category: 'lwc',
+                tag: 'JS',
+                text: 'Shadow DOM vs Light DOM.'
+            }, {
+                category: 'lwc',
+                tag: 'JS',
+                text: 'How example for Shadow DOM encapsulation.'
+            }, {
+                category: 'lwc',
+                tag: 'JS',
+                text: 'Event composing use.'
+            },
+
+            // UI / Experience Cloud
+            {
+                category: 'lwc',
+                tag: 'Experience',
+                text: 'Can you elaborate about the type of community you implemented in Salesforce?'
+            }, {
+                category: 'lwc',
+                tag: 'Experience',
+                text: 'Was the template LWR or Aura?'
+            }, {
+                category: 'lwc',
+                tag: 'UI',
+                text: 'Develop a functionality where you have to display 200 FAQs along with a search input. When user searches for a question, display only relevant FAQs without reloading the page.'
+            }, {
+                category: 'lwc',
+                tag: 'UI',
+                text: 'One scenario: develop a UI with a Service Center search field on top and display all service centers below. On search, display only matching centers without page load. If new service center loads in SFDC, it should also come on UI without downtime. Add a Google Map with pinned service centers. Asked for whole design approach from Data storage to implementation.'
+            }, {
+                category: 'lwc',
+                tag: 'UI',
+                text: 'Write a complete HTML and JavaScript: take two inputs (name and email) and create a record.'
+            }, {
+                category: 'lwc',
+                tag: 'UI',
+                text: 'Different ways to fetch data from Salesforce to LWC.'
+            }, {
+                category: 'lwc',
+                tag: 'UI',
+                text: 'Can we call APIs from JS? If yes, how and what config do we have to do? Apart from RSS any?'
+            }, {
+                category: 'lwc',
+                tag: 'UI',
+                text: 'Using slots in Lightning Web Components.'
+            },
+
+            // ==========================================================
+            // PART 5 – SCENARIO-BASED / TECHNO-MANAGERIAL / PROJECT / HR
+            // ==========================================================
+            // Intro / Experience
+            {
+                category: 'scenario',
+                tag: 'Intro',
+                text: 'Tell me about yourself.'
+            }, {
+                category: 'scenario',
+                tag: 'Intro',
+                text: 'Quick Introduction.'
+            }, {
+                category: 'scenario',
+                tag: 'Intro',
+                text: 'Intro (again).'
+            }, {
+                category: 'scenario',
+                tag: 'Intro',
+                text: 'Asked total relevant experience.'
+            }, {
+                category: 'scenario',
+                tag: 'Project',
+                text: 'Explain about project in detail.'
+            }, {
+                category: 'scenario',
+                tag: 'Project',
+                text: 'Brief about your project.'
+            }, {
+                category: 'scenario',
+                tag: 'Project',
+                text: 'Describe the project on which you have worked most.'
+            }, {
+                category: 'scenario',
+                tag: 'Project',
+                text: 'Describe last 2–3 months of development.'
+            }, {
+                category: 'scenario',
+                tag: 'Project',
+                text: 'Things which I know in Salesforce.'
+            }, {
+                category: 'scenario',
+                tag: 'Project',
+                text: 'Situation where I found difficulty while working in project.'
+            }, {
+                category: 'scenario',
+                tag: 'Project',
+                text: 'Tell me a scenario where you faced a challenge while working on LWC (again).'
+            }, {
+                category: 'scenario',
+                tag: 'Project',
+                text: 'What all complex implementations have you had in LWC? Brief about it (again).'
+            }, {
+                category: 'scenario',
+                tag: 'Project',
+                text: 'Different clouds that I\'ve worked on.'
+            }, {
+                category: 'scenario',
+                tag: 'Project',
+                text: 'Which standard objects have you worked on till now?'
+            }, {
+                category: 'scenario',
+                tag: 'Project',
+                text: 'Sales Cloud and Service Cloud OOTB features.'
+            }, {
+                category: 'scenario',
+                tag: 'Project',
+                text: 'Explain Lead Conversion process.'
+            }, {
+                category: 'scenario',
+                tag: 'Project',
+                text: 'Project methodology (Agile or Waterfall).'
+            }, {
+                category: 'scenario',
+                tag: 'Project',
+                text: 'Explain from requirement gathering to deployment.'
+            }, {
+                category: 'scenario',
+                tag: 'Deployment',
+                text: 'Deployment mechanism in your project (again).'
+            }, {
+                category: 'scenario',
+                tag: 'Deployment',
+                text: 'CI/CD tools you have used.'
+            }, {
+                category: 'scenario',
+                tag: 'Project',
+                text: 'What production issues have you resolved? (Row Lock, Maximum View State, Integration failures etc.)'
+            },
+
+            // Scenario 1 – Service Center Search
+            {
+                category: 'scenario',
+                tag: 'Scenario',
+                text: 'Service Center Search: Develop a UI with a search field on top and display all service centers below. On search, display only matching centers without page load. If new service center loads in SFDC, it should also come on UI without downtime. Add a Google Map with pinned service centers. Asked for whole design approach from Data storage to implementation. Multiple cross questions.'
+            },
+
+            // Scenario 2 – Email to Case
+            {
+                category: 'scenario',
+                tag: 'Scenario',
+                text: 'Email to Case: When we get an email in Salesforce, create a Case with Status = In-Progress, Priority = Medium, and assign it to a Queue. How can we do that? (Record Triggered Flow or Apex Trigger – then write Apex Trigger and explain approach.)'
+            },
+
+            // Scenario 3 – Contact Creation from Case Email
+            {
+                category: 'scenario',
+                tag: 'Scenario',
+                text: 'Contact Creation from Case Email: As soon as an email is received and a Case is created, we have a field on Case called Email where the sender\'s email is copied. Check if there is any Contact with the same email in Org. If yes, link it with the Case. Otherwise, create a new Contact and link it with the Case.'
+            },
+
+            // Scenario 4 – FAQ Search
+            {
+                category: 'scenario',
+                tag: 'Scenario',
+                text: 'FAQ Search: Develop functionality to display 200 FAQs along with a search input. When user searches, display only relevant FAQs without reloading the page.'
+            },
+
+            // Scenario 5 – Batch Scenario
+            {
+                category: 'scenario',
+                tag: 'Scenario',
+                text: 'Batch Scenario: Write Batch on User and update the Account and Opportunity related to it. Write the code.'
+            },
+
+            // Scenario 6 – Rollup Scenario
+            {
+                category: 'scenario',
+                tag: 'Scenario',
+                text: 'Rollup Scenario: Account object and related custom object X. Account can have multiple X records. Amount field on X. Need to roll up Amount on Account. Write Trigger.'
+            },
+
+            // Scenario 7 – Saving / Balance
+            {
+                category: 'scenario',
+                tag: 'Scenario',
+                text: 'Saving / Balance: Existing field on Account = Saving. New field on Contact = Balance. Balance = Saving ÷ Number of Related Contacts. How can we populate Balance?'
+            },
+
+            // Scenario 8 – Sales Order Count
+            {
+                category: 'scenario',
+                tag: 'Scenario',
+                text: 'Sales Order Count: Two objects – Sales Order and Sales Order Item. Lookup relationship. Need to count Sales Order Item records and update count field on Sales Order. How will you achieve this?'
+            },
+
+            // Scenario 9 – Opportunity Count
+            {
+                category: 'scenario',
+                tag: 'Scenario',
+                text: 'Opportunity Count: Trigger to update Account field with number of related Opportunities.'
+            },
+
+            // Scenario 10 – Open / Closed Opportunity Count
+            {
+                category: 'scenario',
+                tag: 'Scenario',
+                text: 'Open / Closed Opportunity Count: There are two fields on Account – OpenCount and ClosedCount. Write logic to capture number of open and closed Opportunities.'
+            },
+
+            // Scenario 11 – Opportunity Closed
+            {
+                category: 'scenario',
+                tag: 'Scenario',
+                text: 'Opportunity Closed: When Opportunity is updated to Closed, update Account IsActive field to true. Pseudo code.'
+            },
+
+            // Scenario 12 – Contact Count
+            {
+                category: 'scenario',
+                tag: 'Scenario',
+                text: 'Contact Count: Trigger on Account – field = Number of Contacts. On insert/update create required contacts. If number changes from 6 to 4, only 4 Contacts should remain.'
+            },
+
+            // Scenario 13 – Duplicate Contact
+            {
+                category: 'scenario',
+                tag: 'Scenario',
+                text: 'Duplicate Contact: Write Trigger to show user error when duplicate Contact is created based on First Name and Last Name.'
+            },
+
+            // Scenario 14 – User Creation
+            {
+                category: 'scenario',
+                tag: 'Scenario',
+                text: 'User Creation: Write Trigger – once User is created, insert Contact and add User into Public Group.'
+            },
+
+            // Scenario 15 – User Phone Sync
+            {
+                category: 'scenario',
+                tag: 'Scenario',
+                text: 'User Phone Sync: Update User Phone same as Contact Phone whenever Contact Phone changes. Use Future Method.'
+            },
+
+            // Scenario 16 – 10,000 Records
+            {
+                category: 'scenario',
+                tag: 'Scenario',
+                text: '10,000 Records: Suppose I have 10,000 records. On Update button I need to update Stage from In Progress to Working. What is your approach?'
+            },
+
+            // Scenario 17 – Picklist Visibility
+            {
+                category: 'scenario',
+                tag: 'Scenario',
+                text: 'Picklist Visibility: User A has to see first 4 picklist values. User B has to see only 3 values. How can we achieve this? How many components will be created?'
+            },
+
+            // Scenario 18 – Master Detail Objects
+            {
+                category: 'scenario',
+                tag: 'Scenario',
+                text: 'Master Detail Objects: There is object A, object B and object C in Master Detail. Who will be the parent?'
+            },
+
+            // Scenario 19 – Batch Calculation
+            {
+                category: 'scenario',
+                tag: 'Scenario',
+                text: 'Batch Calculation: Suppose there are 25K records to be processed using batch with default size. How many times will each method execute?'
+            },
+
+            // Scenario 20 – Trigger Parameters
+            {
+                category: 'scenario',
+                tag: 'Scenario',
+                text: 'Trigger Parameters: Call method abc with all the parameters that can pass using the Trigger only for Before Insert and After Update. Call method xyz with all the parameters that can pass using the Trigger only for After Undelete and Before Update.'
+            },
+
+            // Scenario 21 – SOQL
+            {
+                category: 'scenario',
+                tag: 'Scenario',
+                text: 'SOQL: There are two objects High__c and Low__c. High is parent, Low is child. Write SOQL query.'
+            },
+
+            // Scenario 22 – Customer Portal
+            {
+                category: 'scenario',
+                tag: 'Scenario',
+                text: 'Customer Portal: How to create a customer portal.'
+            },
+
+            // Scenario 23 – Invoice Security
+            {
+                category: 'scenario',
+                tag: 'Scenario',
+                text: 'Invoice Security: If you have a custom object called Invoice – all users should View, only specific Profiles should Edit. How would you achieve this?'
+            },
+
+            // Scenario 24 – Lookup Restriction
+            {
+                category: 'scenario',
+                tag: 'Scenario',
+                text: 'Lookup Restriction: Restrict record level access while selecting a Lookup field. When creating record, user should not see some lookup records.'
+            },
+
+            // Scenario 25 – Community
+            {
+                category: 'scenario',
+                tag: 'Scenario',
+                text: 'Community: Can you elaborate about the type of Community you implemented? Was it Aura or LWR?'
+            },
+
+            // Scenario 26 – Integration Design
+            {
+                category: 'scenario',
+                tag: 'Scenario',
+                text: 'Integration Design: How you integrated Salesforce with third-party systems like AWS and MERN Stack? Explain authentication and integration patterns.'
+            },
+
+            // Scenario 27 – Health Cloud
+            {
+                category: 'scenario',
+                tag: 'Scenario',
+                text: 'Health Cloud: Core objects you have worked on.'
+            },
+
+            // Scenario 28 – AI Associate
+            {
+                category: 'scenario',
+                tag: 'Scenario',
+                text: 'AI Associate: Topics since you mentioned certification.'
+            },
+
+            // Scenario 29 – Production Issues
+            {
+                category: 'scenario',
+                tag: 'Scenario',
+                text: 'Production Issues: Issues resolved in Production. (Row Lock, Maximum View State Error, Integration failures.)'
+            },
+
+            // Scenario 30 – Deloitte Managerial Questions
+            {
+                category: 'scenario',
+                tag: 'Scenario',
+                text: 'Deloitte Managerial Questions: Asked total relevant experience. Things which I know in Salesforce. Situation where I found difficulty while working in project. Explain project end-to-end. Design approach. Requirement gathering. Deployment. Production support. Real-time challenges. Complex LWC implementation. Integration implementation. Recent developments in project.'
+            },
+
+            // ==========================================================
+            // EXTRA QUESTIONS FOUND IN THE TEXT (not explicitly numbered)
+            // ==========================================================
+            {
+                category: 'admin',
+                tag: 'Flow',
+                text: 'How will you create one process builder if there are 3 process builders for one object? (Answer: I will create a flow.)'
+            }, {
+                category: 'apex',
+                tag: 'Trigger',
+                text: 'Write a trigger to show the user error when a duplicate contact is being created based on first name and last name.'
+            }, {
+                category: 'apex',
+                tag: 'Batch',
+                text: 'Suppose there are 25k records to be processed using batch with default size so how many time each method will execute.'
+            }, {
+                category: 'apex',
+                tag: 'Batch',
+                text: 'Can we call batch in batch.'
+            }, {
+                category: 'lwc',
+                tag: 'LWC',
+                text: 'If i have to send some data from parent to child how can we do that in LWC.'
+            }, {
+                category: 'lwc',
+                tag: 'LWC',
+                text: 'Child to parent in Lwc - How do you create a Custom Event?'
+            }, {
+                category: 'lwc',
+                tag: 'LWC',
+                text: 'Explain about custom components in LWC and how u developed.'
+            }, {
+                category: 'lwc',
+                tag: 'LWC',
+                text: 'How Much do you rate yourself on LWC (Beginner / Intermediate / Advanced)?'
+            }, {
+                category: 'lwc',
+                tag: 'LWC',
+                text: 'Create a Lightning Web Component which has Lightning input called FullName and Lightning Combobox Countries and get the countries from Salesforce use wire / imperative call.'
+            }, {
+                category: 'lwc',
+                tag: 'LWC',
+                text: 'LWC pagination vs lazzy loading.'
+            }, {
+                category: 'lwc',
+                tag: 'LWC',
+                text: 'If we have more than 2000 record how to paginate.'
+            }, {
+                category: 'lwc',
+                tag: 'LWC',
+                text: 'What are lwc best practices.'
+            }, {
+                category: 'lwc',
+                tag: 'LWC',
+                text: 'What all complex implementation u had in lwc. Breif about it.'
+            }, {
+                category: 'lwc',
+                tag: 'LWC',
+                text: 'Lwc life cycle hooks from parent to child how it works.'
+            }, {
+                category: 'lwc',
+                tag: 'Communication',
+                text: 'If i have to send some data from parent to child how can we do that in LWC.'
+            }, {
+                category: 'lwc',
+                tag: 'Communication',
+                text: 'Child to parent in Lwc - How do you create a Custom Event?'
+            }, {
+                category: 'lwc',
+                tag: 'Communication',
+                text: 'If you have a parent component X with child components Y and Z, how can child components communicate?'
+            }, {
+                category: 'lwc',
+                tag: 'Lifecycle',
+                text: 'Flow of connectedCallback, renderedCallback and disconnectedCallback.'
+            }, {
+                category: 'lwc',
+                tag: 'Lifecycle',
+                text: 'When wire gets executed - like before connected callback or what how many times.'
+            }, {
+                category: 'lwc',
+                tag: 'Lifecycle',
+                text: 'Lwc life cycle hooks from parent to child how it works.'
+            }, {
+                category: 'lwc',
+                tag: 'Wire',
+                text: 'Imperative call.'
+            }, {
+                category: 'lwc',
+                tag: 'Wire',
+                text: 'Difference between imperative methods and wired methods.'
+            }, {
+                category: 'lwc',
+                tag: 'Wire',
+                text: 'Wire vs Imperative.'
+            }, {
+                category: 'lwc',
+                tag: 'Wire',
+                text: 'Create a Lightning Web Component which has Lightning input called FullName and Lightning Combobox Countries and get the countries from Salesforce use wire / imperative call.'
+            }, {
+                category: 'lwc',
+                tag: 'Wire',
+                text: 'Wire method - why reactive and can we do dml in wire.'
+            }, {
+                category: 'lwc',
+                tag: 'Decorators',
+                text: 'What is the difference between @api and @track annotations and when to use them?'
+            }, {
+                category: 'lwc',
+                tag: 'LDS',
+                text: 'LDS - Without apex.'
+            }, {
+                category: 'lwc',
+                tag: 'LDS',
+                text: 'What is LDS?'
+            }, {
+                category: 'lwc',
+                tag: 'LDS',
+                text: 'One scenario based qns on LDS like he was testing whether LDS implicitly does FLS and OLS validation or not.'
+            }, {
+                category: 'lwc',
+                tag: 'LMS',
+                text: 'LMS.'
+            }, {
+                category: 'lwc',
+                tag: 'LMS',
+                text: 'LDS LMS.'
+            }, {
+                category: 'lwc',
+                tag: 'JS',
+                text: 'In my component i need third party Javascript. How to do that.'
+            }, {
+                category: 'lwc',
+                tag: 'JS',
+                text: 'In my component i need third party Javascript. How to do that - import { loadScript } from \'lightning/platformResourceLoader\';'
+            }, {
+                category: 'lwc',
+                tag: 'JS',
+                text: 'Promises in JS.'
+            }, {
+                category: 'lwc',
+                tag: 'JS',
+                text: 'What is callback functions in JS.'
+            }, {
+                category: 'lwc',
+                tag: 'JS',
+                text: 'What is Callback hell.'
+            }, {
+                category: 'lwc',
+                tag: 'JS',
+                text: 'How to overcome Callback hell.'
+            }, {
+                category: 'lwc',
+                tag: 'JS',
+                text: 'Async await vs promise difference in code execution how it works.'
+            }, {
+                category: 'lwc',
+                tag: 'JS',
+                text: 'Event.stopPropagation vs Event.preventDefault.'
+            }, {
+                category: 'lwc',
+                tag: 'JS',
+                text: 'Shadow dom vs light dom.'
+            }, {
+                category: 'lwc',
+                tag: 'JS',
+                text: 'How example for shadow dom encapsulation.'
+            }, {
+                category: 'lwc',
+                tag: 'JS',
+                text: 'Event composing use.'
+            }, {
+                category: 'lwc',
+                tag: 'UI',
+                text: 'Can you elaborate about the type of community you implemented in Salesforce?'
+            }, {
+                category: 'lwc',
+                tag: 'UI',
+                text: 'Was the template LWR or Aura?'
+            }, {
+                category: 'lwc',
+                tag: 'UI',
+                text: 'Develop a functionality where you have to display 200 FAQ along with search input. and when user search for the question from search input, display only relevant FAQ without reloading the page.'
+            }, {
+                category: 'lwc',
+                tag: 'UI',
+                text: 'One scenario asked that from client (Service center search with google map). Asked me the whole design approach from Data storage(Custom Object or Metadata) till implementation. Multiple cross questions asked.'
+            }, {
+                category: 'lwc',
+                tag: 'UI',
+                text: 'Write a complete html and javascript take two input name and email and need to create a record.'
+            }, {
+                category: 'lwc',
+                tag: 'UI',
+                text: 'Different ways to fetch data from salesforce to LWC.'
+            }, {
+                category: 'lwc',
+                tag: 'UI',
+                text: 'Can we call APIs from JS? If yes how what all config we have to do. Apart from RSS any?'
+            }, {
+                category: 'lwc',
+                tag: 'UI',
+                text: 'Using slots in Lightning Web Components.'
+            },
+            // Additional from the "PART 5 – SCENARIO-BASED" section that might have been missed
+            {
+                category: 'scenario',
+                tag: 'Project',
+                text: 'What production issues have you resolved? (Row Lock, Maximum View State, Integration failures etc.)'
+            }, {
+                category: 'scenario',
+                tag: 'Project',
+                text: 'Explain from requirement gathering to deployment.'
+            }, {
+                category: 'scenario',
+                tag: 'Project',
+                text: 'CI/CD tools you have used.'
+            }, {
+                category: 'scenario',
+                tag: 'Project',
+                text: 'Which standard object you have worked till now.'
+            }, {
+                category: 'scenario',
+                tag: 'Project',
+                text: 'Sales Cloud and Service Cloud OOTB features.'
+            }, {
+                category: 'scenario',
+                tag: 'Project',
+                text: 'Explain Lead Conversion process.'
+            }, {
+                category: 'scenario',
+                tag: 'Project',
+                text: 'Project methodology (Agile or Waterfall).'
+            }, {
+                category: 'scenario',
+                tag: 'Project',
+                text: 'Different clouds that I\'ve worked.'
+            }
+        ];
+
+        // ============================================================
+        //  RENDER ENGINE
+        // ============================================================
+
+        const container = document.getElementById('questionsContainer');
+        const searchInput = document.getElementById('searchInput');
+        const filterButtons = document.querySelectorAll('#filterButtons button');
+        const totalSpan = document.getElementById('totalCount');
+        const totalSpan2 = document.getElementById('totalCount2');
+        const visibleSpan = document.getElementById('visibleCount');
+
+        let currentFilter = 'all';
+        let currentSearch = '';
+
+        // Escape HTML
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Highlight search term in text
+        function highlightText(text, term) {
+            if (!term.trim()) return escapeHtml(text);
+            const escaped = escapeHtml(text);
+            const regex = new RegExp(`(${term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+            return escaped.replace(regex, '<span class="highlight">$1</span>');
+        }
+
+        function render() {
+            const searchLower = currentSearch.trim().toLowerCase();
+
+            // Build category map
+            const categories = {};
+            questionsData.forEach(q => {
+                const cat = q.category;
+                if (!categories[cat]) categories[cat] = [];
+                categories[cat].push(q);
+            });
+
+            let totalVisible = 0;
+            let html = '';
+
+            // Order of categories
+            const catOrder = ['admin', 'apex', 'lwc', 'scenario'];
+            const catLabels = {
+                admin: 'Admin / Security / Sharing / Flow',
+                apex: 'Apex (Triggers, Batch, Queueable, Future, Test, SOQL)',
+                lwc: 'LWC / JavaScript / LMS / LDS / Lifecycle',
+                scenario: 'Scenario-Based & Techno-Managerial'
+            };
+            const catIcons = {
+                admin: 'fa-shield-halved',
+                apex: 'fa-code',
+                lwc: 'fa-bolt',
+                scenario: 'fa-brain'
+            };
+
+            catOrder.forEach(catKey => {
+                const items = categories[catKey] || [];
+                if (items.length === 0) return;
+
+                // Filter items
+                const filtered = items.filter(q => {
+                    // Category filter
+                    if (currentFilter !== 'all' && q.category !== currentFilter) return false;
+                    // Search filter
+                    if (searchLower) {
+                        const match = q.text.toLowerCase().includes(searchLower) ||
+                            q.tag.toLowerCase().includes(searchLower) ||
+                            q.category.toLowerCase().includes(searchLower);
+                        if (!match) return false;
+                    }
+                    return true;
+                });
+
+                if (filtered.length === 0) return;
+                totalVisible += filtered.length;
+
+                html += `
+                            <div class="category" data-category="${catKey}">
+                                <div class="category-header">
+                                    <div class="num"><i class="fas ${catIcons[catKey] || 'fa-folder'}"></i></div>
+                                    <h2>${catLabels[catKey] || catKey}</h2>
+                                    <span class="count-badge">${filtered.length}</span>
+                                </div>
+                                <div class="questions-grid">
+                        `;
+
+                filtered.forEach(q => {
+                    const displayText = highlightText(q.text, currentSearch.trim());
+                    const tagDisplay = q.tag || 'General';
+                    html += `
+                                <div class="question-item" data-category="${q.category}" data-tag="${q.tag || ''}">
+                                    <span class="q-icon"><i class="fas fa-circle-question"></i></span>
+                                    <span class="q-text">${displayText}</span>
+                                    <span class="q-tag">${escapeHtml(tagDisplay)}</span>
+                                </div>
+                            `;
+                });
+
+                html += `
+                                </div>
+                            </div>
+                        `;
+            });
+
+            if (totalVisible === 0) {
+                html = `
+                            <div class="no-results">
+                                <i class="fas fa-search"></i>
+                                <h3>No questions found</h3>
+                                <p>Try adjusting your search or filter.</p>
+                            </div>
+                        `;
+            }
+
+            container.innerHTML = html;
+            totalSpan.textContent = questionsData.length;
+            totalSpan2.textContent = questionsData.length;
+            visibleSpan.textContent = totalVisible;
+        }
+
+        // ===== SEARCH =====
+        searchInput.addEventListener('input', function() {
+            currentSearch = this.value;
+            render();
+        });
+
+        // ===== FILTER BUTTONS =====
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                filterButtons.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                currentFilter = this.dataset.filter;
+                render();
+            });
+        });
+
+        // ===== INITIAL RENDER =====
+        render();
+
+        console.log('✅ Salesforce Interview Questions Loaded — Total:', questionsData.length);
+    </script>
+
+</body>
+</html>
